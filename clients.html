@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AVTO_KUP72 — Detailing Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #111111;
+            --border-color: #333333;
+            --border-active: #ffffff;
+            --text-primary: #ffffff;
+            --text-secondary: #999999;
+            --text-muted: #666666;
+            --accent: #ffffff;
+            --accent-text: #000000;
+            --danger: #ff4444;
+            --success: #00cc66;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.4;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        /* Header / Brand Logo */
+        .header {
+            padding: 24px 16px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, #0d0d0d 0%, #000000 100%);
+        }
+
+        .logo-monogram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .brand-title span {
+            font-weight: 300;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Section Titles */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin: 24px 0 14px;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .section-line {
+            height: 1px;
+            background-color: var(--border-color);
+            flex-grow: 1;
+        }
+
+        /* Car Type Selector */
+        .car-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .car-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 12px 6px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .car-btn svg {
+            width: 68px;
+            height: 26px;
+            color: currentColor;
+        }
+
+        .car-btn.active {
+            background: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+        }
+
+        /* Category Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+            position: sticky;
+            top: 0;
+            background: var(--bg-primary);
+            z-index: 10;
+            padding-top: 12px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Service Cards */
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .service-card {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 16px;
+            position: relative;
+            transition: border-color 0.2s, background 0.2s;
+            cursor: pointer;
+        }
+
+        .service-card.selected {
+            border-color: var(--accent);
+            background: #161616;
+        }
+
+        .service-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .service-name {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .service-price {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            color: var(--text-primary);
+        }
+
+        .service-desc {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .service-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #1f1f1f;
+        }
+
+        .service-tag {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .select-indicator {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .service-card.selected .select-indicator {
+            background: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+        }
+
+        /* Extra Services Compact Grid */
+        .extra-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .extra-item.selected {
+            border-color: var(--accent);
+            background: #161616;
+        }
+
+        .extra-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-box {
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .extra-item.selected .checkbox-box {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .checkbox-box svg {
+            width: 11px;
+            height: 11px;
+            stroke: var(--accent-text);
+            stroke-width: 3;
+            fill: none;
+            display: none;
+        }
+
+        .extra-item.selected .checkbox-box svg {
+            display: block;
+        }
+
+        .extra-name {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .extra-price {
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            margin-left: 8px;
+        }
+
+        /* Studio Info Footer */
+        .studio-footer {
+            margin-top: 32px;
+            padding: 20px 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+
+        .studio-phone {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .studio-socials {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 14px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+
+        .studio-address {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        /* Bottom Sticky Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.96);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+            padding: 12px 16px;
+            z-index: 50;
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bottom-bar.visible {
+            transform: translateY(0);
+        }
+
+        .bottom-bar-inner {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .total-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .total-count {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+
+        .total-sum {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--accent-text);
+            border: none;
+            padding: 14px 22px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:active {
+            opacity: 0.85;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Modal / Booking Drawer */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--accent);
+            width: 100%;
+            max-width: 600px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 20px 16px 32px;
+            animation: slideUp 0.25s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .modal-title {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .close-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 32px;
+            height: 32px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .plate-input {
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        /* Selected Summary Box */
+        .summary-box {
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 12px;
+            margin-bottom: 18px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            padding: 4px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* Status Box */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .status-badge.ok {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .status-badge.warn {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* Admin / CRM Export Preview Box */
+        .crm-export-box {
+            margin-top: 16px;
+            border: 1px dashed var(--text-secondary);
+            padding: 12px;
+            background: #080808;
+        }
+
+        .crm-export-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .crm-payload {
+            font-family: monospace;
+            font-size: 11px;
+            color: #cccccc;
+            white-space: pre-wrap;
+            word-break: break-word;
+            background: #000000;
+            padding: 8px;
+            border: 1px solid #222;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--accent);
+            color: var(--accent-text);
+            padding: 12px 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 200;
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-monogram">
+            <svg width="64" height="44" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 70L42 10H54L54 70H43V52H34L29 70H25ZM37 42H43V22L37 42Z" fill="white"/>
+                <rect x="60" y="10" width="2" height="60" fill="white"/>
+                <path d="M68 10H79V38L94 10H106L88 41L107 70H94L79 46V70H68V10Z" fill="white"/>
+            </svg>
+        </div>
+        <h1 class="brand-title">AVTO_KUP<span>72</span></h1>
+        <p class="brand-subtitle">DETAILING STUDIO</p>
+    </header>
+
+    <div class="container">
+        <!-- Step 1: Car Class Selection -->
+        <div class="section-header">
+            <span class="section-title">1. Выберите тип кузова</span>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="car-selector" id="carSelector">
+            <!-- Detailed Sedan SVG -->
+            <button class="car-btn active" data-type="sedan">
+                <svg viewBox="0 0 100 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 27H4C3 27 2.5 26 2.5 25V21.5C2.5 20.5 3.5 19.5 5 19L15 17.5L27 10.5C30 8.8 34 8 38 8H58C63 8 67 9.5 71 12.5L78 17.5L92 19C95 19.5 97 21 97 23V25.5C97 26.5 96 27 94.5 27H86"/>
+                    <line x1="27" y1="27" x2="71" y2="27"/>
+                    <path d="M28 17.5L34 11H57L66 17.5H28Z"/>
+                    <line x1="47" y1="11" x2="47" y2="17.5"/>
+                    <line x1="42" y1="20.5" x2="45" y2="20.5"/>
+                    <line x1="56" y1="20.5" x2="59" y2="20.5"/>
+                    <circle cx="19.5" cy="27" r="6.5"/>
+                    <circle cx="19.5" cy="27" r="2.5"/>
+                    <circle cx="78.5" cy="27" r="6.5"/>
+                    <circle cx="78.5" cy="27" r="2.5"/>
+                </svg>
+                <span>Седан</span>
+            </button>
+
+            <!-- Detailed Crossover SVG -->
+            <button class="car-btn" data-type="crossover">
+                <svg viewBox="0 0 100 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 27H4C3 27 2.5 26 2.5 24.5V20C2.5 18.5 3.5 17.5 5 17L14 15.5L25 8C28 6.5 32 6 36 6H68C72 6 75 7.5 78 10.5L84 16L93 17.5C95.5 18 97 19.5 97 21.5V25C97 26.2 96 27 94.5 27H86"/>
+                    <line x1="28" y1="27" x2="70" y2="27"/>
+                    <line x1="33" y1="4" x2="67" y2="4"/>
+                    <path d="M26 15.5L32 9H67L74 15.5H26Z"/>
+                    <line x1="45" y1="9" x2="45" y2="15.5"/>
+                    <line x1="59" y1="9" x2="60" y2="15.5"/>
+                    <circle cx="20" cy="27" r="7.5"/>
+                    <circle cx="20" cy="27" r="3"/>
+                    <circle cx="78" cy="27" r="7.5"/>
+                    <circle cx="78" cy="27" r="3"/>
+                </svg>
+                <span>Кроссовер</span>
+            </button>
+
+            <!-- Detailed SUV / Jeep SVG -->
+            <button class="car-btn" data-type="suv">
+                <svg viewBox="0 0 100 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 26.5H3.5C2.5 26.5 2 25.5 2 24V19C2 17.5 3 16.5 4.5 16L14 14.5L22 5.5C23.5 4.5 25.5 4 28 4H79C81.5 4 83 5.5 83.5 8L85 16H91C92.5 16 93.5 17 93.5 18.5V24.5C93.5 25.8 92.5 26.5 91 26.5H85"/>
+                    <rect x="85.5" y="9" width="4" height="11" rx="1"/>
+                    <line x1="29" y1="26.5" x2="69" y2="26.5"/>
+                    <line x1="28" y1="2" x2="78" y2="2"/>
+                    <path d="M23 14.5L28 7.5H78L79.5 14.5H23Z"/>
+                    <line x1="43" y1="7.5" x2="43" y2="14.5"/>
+                    <line x1="61" y1="7.5" x2="61" y2="14.5"/>
+                    <circle cx="20" cy="26.5" r="8.2"/>
+                    <circle cx="20" cy="26.5" r="3.5"/>
+                    <circle cx="77" cy="26.5" r="8.2"/>
+                    <circle cx="77" cy="26.5" r="3.5"/>
+                </svg>
+                <span>Джип</span>
+            </button>
+        </div>
+
+        <!-- Step 2: Service Categories -->
+        <div class="section-header">
+            <span class="section-title">2. Выберите услуги</span>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="tabs" id="categoryTabs">
+            <button class="tab-btn active" data-category="wash">Мойка</button>
+            <button class="tab-btn" data-category="detailing">Детейлинг</button>
+            <button class="tab-btn" data-category="extra">Доп. услуги</button>
+        </div>
+
+        <!-- Services List Container -->
+        <div id="servicesContainer" class="service-list"></div>
+
+        <!-- Studio Contacts Footer -->
+        <div class="studio-footer">
+            <div style="font-size: 10px; letter-spacing: 2px; color: var(--text-secondary); margin-bottom: 6px;">ЗАПИСЬ ПО НОМЕРУ:</div>
+            <a href="tel:+79292690386" class="studio-phone">+7 (929) 269 03 86</a>
+            <div class="studio-socials">
+                <span>@AK_DETAILINGSTUDIO</span>
+                <span>•</span>
+                <span>@AVTOKUP72DETAILING</span>
+            </div>
+            <div class="studio-address">ТЮМЕНЬ | ЩЕРБАКОВА 158/24</div>
+        </div>
+    </div>
+
+    <!-- Bottom Sticky Bar -->
+    <div class="bottom-bar" id="bottomBar">
+        <div class="bottom-bar-inner">
+            <div class="total-info">
+                <span class="total-count" id="selectedCount">Выбрано: 0 услуг</span>
+                <span class="total-sum" id="totalPrice">0 ₽</span>
+            </div>
+            <button class="btn-primary" id="openBookingBtn">Оформить запись</button>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">Заявка на запись</span>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="summary-box" id="modalSummary"></div>
+
+            <!-- Booking Form -->
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label class="form-label">Ваше имя *</label>
+                    <input type="text" class="form-input" id="clientName" placeholder="Например: Александр" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Телефон для связи *</label>
+                    <input type="tel" class="form-input" id="clientPhone" placeholder="7 (932) 329-93-95" maxlength="17" required>
+                </div>
+
+                <!-- Separate Car Model & License Plate Fields -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Марка и модель авто *</label>
+                        <input type="text" class="form-input" id="carModel" placeholder="Toyota Camry" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Госномер *</label>
+                        <input type="text" class="form-input plate-input" id="carPlate" placeholder="А777АА72" maxlength="10" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Желаемая дата *</label>
+                        <input type="date" class="form-input" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Удобное время *</label>
+                        <input type="time" class="form-input" id="bookingTime" value="12:00" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Комментарий (необязательно)</label>
+                    <textarea class="form-textarea" id="clientComment" rows="2" placeholder="Особые пожелания по работе..."></textarea>
+                </div>
+
+                <button type="submit" id="submitOrderBtn" class="btn-primary" style="width: 100%; padding: 16px;">Отправить заявку в студию</button>
+            </form>
+
+            <!-- Confirmation & CRM Integration View (Shown after submit) -->
+            <div id="confirmationView" class="hidden">
+                <div style="text-align: center; padding: 12px 0;">
+                    <div id="tgDeliveryBadge" class="status-badge ok">ОТПРАВЛЕНО В ТЕЛЕГРАМ-БЕСЕДУ AK</div>
+                    <div style="font-size: 16px; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px;">ЗАЯВКА СФОРМИРОВАНА</div>
+                    <p id="confirmationDesc" style="font-size: 12px; color: var(--text-secondary);">Заявка успешно передана администраторам AVTO_KUP72. Ожидайте звонка для подтверждения записи.</p>
+                </div>
+
+                <div class="crm-export-box">
+                    <div class="crm-export-title">Карточка заявки:</div>
+                    <div class="crm-payload" id="crmPayloadText"></div>
+                    <button type="button" class="btn-primary" id="copyCrmBtn" style="width: 100%; margin-top: 10px; padding: 10px;">Скопировать текст заявки</button>
+                </div>
+
+                <button type="button" class="car-btn" id="newOrderBtn" style="width: 100%; margin-top: 12px; padding: 12px;">Вернуться в прайс-лист</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * КОНФИГУРАЦИЯ TELEGRAM БОТА И БЕСЕДЫ AK
+         */
+        const TG_CONFIG = {
+            botToken: '9042549655:AAFvUPIGVCxa5P7CdPkIUx_XJ6qDGnHZa4c',
+            chatId: '-5503353232'
+        };
+
+        // Full Price List Data transcribed directly from studio posters
+        const SERVICES_DATA = {
+            wash: [
+                {
+                    id: 'wash_2p_body',
+                    name: '2х фазная мойка кузова',
+                    desc: 'Ручная мойка кузова и чистка дисков, коврики, протирка микрофибровыми полотенцами, чернение резины, продувка зеркал и ручек',
+                    prices: { sedan: 1200, crossover: 1400, suv: 1600 },
+                    isFrom: false
+                },
+                {
+                    id: 'wash_2p_full',
+                    name: '2х фазная мойка кузова + салон',
+                    desc: 'Ручная мойка кузова и чистка дисков, коврики, протирка микрофибровыми полотенцами, чернение резины, продувка зеркал и ручек, чистка педалей, пылесос, протирка всех стекол, влажная уборка',
+                    prices: { sedan: 1900, crossover: 2100, suv: 2300 },
+                    isFrom: false
+                },
+                {
+                    id: 'wash_3p_body',
+                    name: '3х фазная мойка кузова',
+                    desc: 'Ручная мойка кузова и чистка дисков, коврики, обработка кузова наноконсервантом, турбосушка, чернение резины',
+                    prices: { sedan: 1400, crossover: 1600, suv: 1800 },
+                    isFrom: false
+                },
+                {
+                    id: 'wash_3p_full',
+                    name: '3х фазная мойка кузова + салон',
+                    desc: 'Ручная мойка кузова и чистка дисков, коврики, протирка салона микрофиброй, чернение резины, чистка педалей, пылесос, протирка всех стекол, обработка кузова наноконсервантом, турбосушка, влажная уборка',
+                    prices: { sedan: 2100, crossover: 2300, suv: 2500 },
+                    isFrom: false
+                }
+            ],
+            detailing: [
+                {
+                    id: 'det_chem_full',
+                    name: 'Химчистка салона с разбором',
+                    desc: 'Глубокая детейлинг-химчистка всех элементов салона и багажника с демонтажем сидений',
+                    prices: { sedan: 12000, crossover: 16000, suv: 20000 },
+                    isFrom: true
+                },
+                {
+                    id: 'det_chem_express',
+                    name: 'Экспресс химчистка без разбора',
+                    desc: 'Комплексная чистка основных поверхностей салона без демонтажа элементов',
+                    prices: { sedan: 8000, crossover: 10000, suv: 12000 },
+                    isFrom: true
+                },
+                {
+                    id: 'det_polish_wax',
+                    name: 'Легкая полировка + твердый воск',
+                    desc: 'Освежающая полировка ЛКП для возврата блеска и нанесение защитного твердого воска',
+                    prices: { sedan: 12000, crossover: 14000, suv: 16000 },
+                    isFrom: true
+                },
+                {
+                    id: 'det_polish_ceramic',
+                    name: 'Глубокая полировка + керамика',
+                    desc: 'Восстановительная многоэтапная полировка кузова и нанесение керамического защитного состава',
+                    prices: { sedan: 23000, crossover: 26000, suv: 29000 },
+                    isFrom: true
+                }
+            ],
+            extra: [
+                { id: 'ext_vacuum', name: 'Пылесос', prices: { sedan: 300, crossover: 300, suv: 300 }, isFrom: false },
+                { id: 'ext_wet', name: 'Влажная уборка', prices: { sedan: 300, crossover: 300, suv: 300 }, isFrom: false },
+                { id: 'ext_glass', name: 'Стекла', prices: { sedan: 400, crossover: 400, suv: 400 }, isFrom: false },
+                { id: 'ext_tire', name: 'Чернение', prices: { sedan: 250, crossover: 250, suv: 250 }, isFrom: false },
+                { id: 'ext_trunk', name: 'Багажник', prices: { sedan: 300, crossover: 300, suv: 300 }, isFrom: false },
+                { id: 'ext_wash', name: 'Мойка', prices: { sedan: 1200, crossover: 1200, suv: 1200 }, isFrom: true },
+                { id: 'ext_engine', name: 'Мотор', prices: { sedan: 2000, crossover: 2000, suv: 2000 }, isFrom: false },
+                { id: 'ext_arches', name: 'Арки со снятием', prices: { sedan: 4000, crossover: 5000, suv: 6000 }, isFrom: false },
+                { id: 'ext_doorways', name: 'Проемы', prices: { sedan: 1500, crossover: 1500, suv: 1500 }, isFrom: false },
+                { id: 'ext_quartz', name: 'Кварцевое покрытие', prices: { sedan: 800, crossover: 900, suv: 1000 }, isFrom: false },
+                { id: 'ext_leather_clean', name: 'Чистка кожи', prices: { sedan: 1500, crossover: 1500, suv: 1500 }, isFrom: true },
+                { id: 'ext_leather_cond', name: 'Кондиционер кожи', prices: { sedan: 1500, crossover: 1500, suv: 1500 }, isFrom: false },
+                { id: 'ext_blow', name: 'Продувка', prices: { sedan: 300, crossover: 300, suv: 300 }, isFrom: false },
+                { id: 'ext_bitumen', name: 'Очистка битумных пятен', prices: { sedan: 800, crossover: 800, suv: 800 }, isFrom: false },
+                { id: 'ext_wheel', name: 'Чистка руля', prices: { sedan: 400, crossover: 400, suv: 400 }, isFrom: false },
+                { id: 'ext_bugs', name: 'Следы насекомых', prices: { sedan: 400, crossover: 400, suv: 400 }, isFrom: false },
+                { id: 'ext_antirain', name: 'Анти-дождь', prices: { sedan: 2500, crossover: 2500, suv: 2500 }, isFrom: true },
+                { id: 'ext_wax', name: 'Воск', prices: { sedan: 2000, crossover: 2500, suv: 3000 }, isFrom: false },
+                { id: 'ext_metal', name: 'Металлические вкрапления', prices: { sedan: 800, crossover: 800, suv: 800 }, isFrom: false },
+                { id: 'ext_bottom', name: 'Днище', prices: { sedan: 8000, crossover: 8000, suv: 8000 }, isFrom: true }
+            ]
+        };
+
+        const CAR_LABELS = {
+            sedan: 'Седан',
+            crossover: 'Кроссовер',
+            suv: 'Джип'
+        };
+
+        // App State
+        let state = {
+            carType: 'sedan',
+            activeCategory: 'wash',
+            selectedIds: new Set()
+        };
+
+        // DOM Elements
+        const servicesContainer = document.getElementById('servicesContainer');
+        const bottomBar = document.getElementById('bottomBar');
+        const selectedCountEl = document.getElementById('selectedCount');
+        const totalPriceEl = document.getElementById('totalPrice');
+        const bookingModal = document.getElementById('bookingModal');
+        const modalSummary = document.getElementById('modalSummary');
+        const bookingForm = document.getElementById('bookingForm');
+        const confirmationView = document.getElementById('confirmationView');
+        const clientPhoneInput = document.getElementById('clientPhone');
+        const carPlateInput = document.getElementById('carPlate');
+
+        // Phone Input Mask: 7 (932) 329-93-95
+        function formatPhoneNumber(value) {
+            let digits = value.replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits[0] === '8' || digits[0] === '7') {
+                digits = '7' + digits.slice(1);
+            } else {
+                digits = '7' + digits;
+            }
+            digits = digits.slice(0, 11);
+
+            let formatted = '7';
+            if (digits.length > 1) {
+                formatted += ' (' + digits.slice(1, 4);
+            }
+            if (digits.length >= 4) {
+                formatted += ') ';
+            }
+            if (digits.length > 4) {
+                formatted += digits.slice(4, 7);
+            }
+            if (digits.length > 7) {
+                formatted += '-' + digits.slice(7, 9);
+            }
+            if (digits.length > 9) {
+                formatted += '-' + digits.slice(9, 11);
+            }
+            return formatted;
+        }
+
+        clientPhoneInput.addEventListener('input', (e) => {
+            const cursorPosition = e.target.selectionStart;
+            const prevLength = e.target.value.length;
+            e.target.value = formatPhoneNumber(e.target.value);
+            const newLength = e.target.value.length;
+            if (cursorPosition < prevLength) {
+                e.target.setSelectionRange(cursorPosition, cursorPosition);
+            } else {
+                e.target.setSelectionRange(newLength, newLength);
+            }
+        });
+
+        clientPhoneInput.addEventListener('focus', (e) => {
+            if (!e.target.value) {
+                e.target.value = '7 (';
+            }
+        });
+
+        clientPhoneInput.addEventListener('blur', (e) => {
+            if (e.target.value === '7 (' || e.target.value === '7') {
+                e.target.value = '';
+            }
+        });
+
+        // Auto-uppercase license plate
+        carPlateInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.toUpperCase().replace(/[^А-ЯA-Z0-9\s-]/g, '');
+        });
+
+        // Helper: Find service by ID
+        function getServiceById(id) {
+            for (const cat of Object.values(SERVICES_DATA)) {
+                const found = cat.find(item => item.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // Helper: Show Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        // Escape HTML for Telegram HTML parse_mode
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        // Send Order directly to Telegram Group Chat via Bot API
+        async function sendToTelegramGroup(orderData) {
+            const { botToken, chatId } = TG_CONFIG;
+            if (!botToken || !chatId) {
+                return { ok: false, reason: 'not_configured' };
+            }
+
+            const servicesHtml = orderData.servicesItems
+                .map(s => `• ${escapeHtml(s.name)} — <b>${s.isFrom ? 'от ' : ''}${s.price.toLocaleString('ru-RU')} ₽</b>`)
+                .join('\n');
+
+            const messageHtml = [
+                `🖤 <b>НОВАЯ ЗАЯВКА — AVTO_KUP72</b>`,
+                ``,
+                `📅 <b>Дата и время:</b> ${escapeHtml(orderData.date)} в ${escapeHtml(orderData.time)}`,
+                `👤 <b>Клиент:</b> ${escapeHtml(orderData.client)}`,
+                `📞 <b>Телефон:</b> <code>${escapeHtml(orderData.phone)}</code>`,
+                `🚘 <b>Автомобиль:</b> ${escapeHtml(orderData.carModel)} (${escapeHtml(orderData.carType)})`,
+                `🔢 <b>Госномер:</b> <code>${escapeHtml(orderData.carPlate)}</code>`,
+                ``,
+                `🛠 <b>Выбранные услуги:</b>`,
+                servicesHtml,
+                ``,
+                `💰 <b>Итого:</b> ${orderData.hasFrom ? 'от ' : ''}${orderData.total.toLocaleString('ru-RU')} ₽`,
+                orderData.comment ? `💬 <b>Комментарий:</b> ${escapeHtml(orderData.comment)}` : ''
+            ].filter(Boolean).join('\n');
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: messageHtml,
+                        parse_mode: 'HTML'
+                    })
+                });
+                const result = await response.json();
+                return { ok: Boolean(result.ok), error: result.description || '' };
+            } catch (err) {
+                return { ok: false, error: err.message };
+            }
+        }
+
+        // Render Services
+        function renderServices() {
+            const list = SERVICES_DATA[state.activeCategory];
+            servicesContainer.innerHTML = '';
+
+            list.forEach(item => {
+                const isSelected = state.selectedIds.has(item.id);
+                const priceVal = item.prices[state.carType];
+                const priceFormatted = `${item.isFrom ? 'ОТ ' : ''}${priceVal.toLocaleString('ru-RU')} ₽`;
+
+                if (state.activeCategory === 'extra') {
+                    const div = document.createElement('div');
+                    div.className = `extra-item ${isSelected ? 'selected' : ''}`;
+                    div.innerHTML = `
+                        <div class="extra-left">
+                            <div class="checkbox-box">
+                                <svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline></svg>
+                            </div>
+                            <span class="extra-name">${item.name}</span>
+                        </div>
+                        <span class="extra-price">${priceFormatted}</span>
+                    `;
+                    div.addEventListener('click', () => toggleService(item.id));
+                    servicesContainer.appendChild(div);
+                } else {
+                    const card = document.createElement('div');
+                    card.className = `service-card ${isSelected ? 'selected' : ''}`;
+                    card.innerHTML = `
+                        <div class="service-top">
+                            <div class="service-name">${item.name}</div>
+                            <div class="service-price">${priceFormatted}</div>
+                        </div>
+                        <div class="service-desc">(${item.desc})</div>
+                        <div class="service-action">
+                            <span class="service-tag">${CAR_LABELS[state.carType]}</span>
+                            <span class="select-indicator">${isSelected ? '✓ В корзине' : '+ Выбрать'}</span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => toggleService(item.id));
+                    servicesContainer.appendChild(card);
+                }
+            });
+        }
+
+        // Toggle Service Selection
+        function toggleService(id) {
+            if (state.selectedIds.has(id)) {
+                state.selectedIds.delete(id);
+            } else {
+                state.selectedIds.add(id);
+            }
+            renderServices();
+            updateBottomBar();
+        }
+
+        // Calculate Totals & Update Bottom Bar
+        function updateBottomBar() {
+            const count = state.selectedIds.size;
+            if (count === 0) {
+                bottomBar.classList.remove('visible');
+                return;
+            }
+
+            let total = 0;
+            let hasFrom = false;
+
+            state.selectedIds.forEach(id => {
+                const srv = getServiceById(id);
+                if (srv) {
+                    total += srv.prices[state.carType];
+                    if (srv.isFrom) hasFrom = true;
+                }
+            });
+
+            const word = count === 1 ? 'услуга' : (count < 5 ? 'услуги' : 'услуг');
+            selectedCountEl.textContent = `Выбрано: ${count} ${word} (${CAR_LABELS[state.carType]})`;
+            totalPriceEl.textContent = `${hasFrom ? 'ОТ ' : ''}${total.toLocaleString('ru-RU')} ₽`;
+            bottomBar.classList.add('visible');
+        }
+
+        // Car Type Selection Event
+        document.getElementById('carSelector').addEventListener('click', (e) => {
+            const btn = e.target.closest('.car-btn');
+            if (!btn) return;
+            document.querySelectorAll('.car-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.carType = btn.dataset.type;
+            renderServices();
+            updateBottomBar();
+        });
+
+        // Category Tabs Event
+        document.getElementById('categoryTabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.tab-btn');
+            if (!btn) return;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.activeCategory = btn.dataset.category;
+            renderServices();
+        });
+
+        // Open Booking Modal
+        document.getElementById('openBookingBtn').addEventListener('click', () => {
+            bookingForm.classList.remove('hidden');
+            confirmationView.classList.add('hidden');
+
+            let html = `<div class="summary-row" style="color: var(--text-secondary);"><span>Тип кузова:</span><strong>${CAR_LABELS[state.carType].toUpperCase()}</strong></div>`;
+            let total = 0;
+            let hasFrom = false;
+
+            state.selectedIds.forEach(id => {
+                const srv = getServiceById(id);
+                if (srv) {
+                    const price = srv.prices[state.carType];
+                    total += price;
+                    if (srv.isFrom) hasFrom = true;
+                    html += `
+                        <div class="summary-row">
+                            <span>${srv.name}</span>
+                            <span style="white-space:nowrap; margin-left:8px;">${srv.isFrom ? 'ОТ ' : ''}${price.toLocaleString('ru-RU')} ₽</span>
+                        </div>
+                    `;
+                }
+            });
+
+            html += `
+                <div class="summary-total">
+                    <span>Итого ориентировочно:</span>
+                    <span>${hasFrom ? 'ОТ ' : ''}${total.toLocaleString('ru-RU')} ₽</span>
+                </div>
+            `;
+
+            modalSummary.innerHTML = html;
+
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('bookingDate').value = tomorrow.toISOString().split('T')[0];
+
+            bookingModal.classList.add('open');
+        });
+
+        // Close Modal
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            bookingModal.classList.remove('open');
+        });
+
+        // Handle Booking Submission
+        bookingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('clientName').value.trim();
+            const phone = clientPhoneInput.value.trim();
+            const phoneDigits = phone.replace(/\D/g, '');
+
+            if (phoneDigits.length !== 11) {
+                showToast('Введите корректный номер: 7 (932) 329-93-95');
+                clientPhoneInput.focus();
+                return;
+            }
+
+            const carModel = document.getElementById('carModel').value.trim();
+            const carPlate = carPlateInput.value.trim().toUpperCase();
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const comment = document.getElementById('clientComment').value.trim();
+
+            const submitBtn = document.getElementById('submitOrderBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка в беседу AK...';
+
+            let servicesItems = [];
+            let servicesList = [];
+            let total = 0;
+            let hasFrom = false;
+
+            state.selectedIds.forEach(id => {
+                const srv = getServiceById(id);
+                if (srv) {
+                    const price = srv.prices[state.carType];
+                    total += price;
+                    if (srv.isFrom) hasFrom = true;
+                    servicesItems.push({ name: srv.name, price: price, isFrom: srv.isFrom });
+                    servicesList.push(`• ${srv.name} (${srv.isFrom ? 'от ' : ''}${price} ₽)`);
+                }
+            });
+
+            const orderPayload = {
+                studio: 'AVTO_KUP72',
+                client: name,
+                phone: phone,
+                carType: CAR_LABELS[state.carType],
+                carModel: carModel,
+                carPlate: carPlate,
+                date: date,
+                time: time,
+                servicesItems: servicesItems,
+                total: total,
+                hasFrom: hasFrom,
+                comment: comment
+            };
+
+            // Send directly to AK Telegram group
+            const tgResult = await sendToTelegramGroup(orderPayload);
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить заявку в студию';
+
+            const orderText = [
+                `НОВАЯ ЗАЯВКА — AVTO_KUP72`,
+                `Дата/Время: ${date} в ${time}`,
+                `Клиент: ${name} (${phone})`,
+                `Авто: ${carModel} (${CAR_LABELS[state.carType]})`,
+                `Госномер: ${carPlate}`,
+                `Услуги:`,
+                ...servicesList,
+                `Итого: ${hasFrom ? 'от ' : ''}${total.toLocaleString('ru-RU')} ₽`,
+                comment ? `Комментарий: ${comment}` : ''
+            ].filter(Boolean).join('\n');
+
+            const badge = document.getElementById('tgDeliveryBadge');
+            const desc = document.getElementById('confirmationDesc');
+
+            if (tgResult.ok) {
+                badge.className = 'status-badge ok';
+                badge.textContent = '✓ ЗАЯВКА ОТПРАВЛЕНА В БЕСЕДУ AK';
+                desc.textContent = 'Заявка мгновенно передана администраторам AVTO_KUP72. Ожидайте звонка для подтверждения.';
+                showToast('Заявка отправлена в беседу AK');
+            } else {
+                badge.className = 'status-badge warn';
+                badge.textContent = 'ОШИБКА ОТПРАВКИ В TELEGRAM';
+                desc.textContent = `Проверьте, что бот добавлен в беседу AK и имеет права писать сообщения. Детали: ${tgResult.error}`;
+                showToast('Не удалось отправить в Telegram');
+            }
+
+            document.getElementById('crmPayloadText').textContent = orderText;
+            bookingForm.classList.add('hidden');
+            confirmationView.classList.remove('hidden');
+
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.sendData) {
+                try {
+                    window.Telegram.WebApp.sendData(JSON.stringify(orderPayload));
+                } catch (err) {}
+            }
+        });
+
+        // Copy CRM Payload
+        document.getElementById('copyCrmBtn').addEventListener('click', () => {
+            const text = document.getElementById('crmPayloadText').textContent;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            showToast('Текст заявки скопирован');
+        });
+
+        // Reset & Return
+        document.getElementById('newOrderBtn').addEventListener('click', () => {
+            state.selectedIds.clear();
+            bookingForm.reset();
+            bookingModal.classList.remove('open');
+            renderServices();
+            updateBottomBar();
+        });
+
+        // Initial Render
+        renderServices();
+    </script>
+</body>
+</html>
